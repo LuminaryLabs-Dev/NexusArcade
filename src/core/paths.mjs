@@ -26,6 +26,7 @@ export function virtualGamePath(scopePath, manifest, filePath = manifest.entry) 
   assertGameId(manifest.id);
   assertVersion(manifest.version);
   assertSafeRelativePath(filePath);
-  const scope = `/${String(scopePath || "/nexus-arcade/").split("/").filter(Boolean).join("/")}/`;
+  const parts = String(scopePath || "/nexus-arcade/").split("/").filter(Boolean);
+  const scope = parts.length ? `/${parts.join("/")}/` : "/";
   return `${scope}runtime/${manifest.id}/${manifest.version}/${filePath}`;
 }

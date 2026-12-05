@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nexus Arcade | Play</title>
+<meta name="description" content="Pick a game. Launch from the Nexus Arcade console.">
+<link rel="stylesheet" href="./console/shell.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js"}}
+</script>
+<script type="module" src="./console/shell.mjs"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./" aria-label="Nexus Arcade home"><b aria-hidden="true">N</b> NEXUS<span>ARCADE</span></a><p id="connection">LOADING CATALOG</p></header>
+<main>
+<section class="hero" aria-labelledby="heading"><div><p class="eyebrow">01 / THE GAMES LIBRARY</p><h1 id="heading">Nexus Arcade</h1><p class="lede">Pick a game. The console loads the files it needs when you play.</p></div><div class="visor" aria-hidden="true"><i></i><i></i><i></i><b>01</b></div></section>
+<section class="library" aria-labelledby="library-title">
+<div class="bar"><div><p class="eyebrow">SELECT A TITLE</p><h2 id="library-title">Library <span id="count"></span></h2></div><label for="filter"><span>Search games</span><input id="filter" type="search" placeholder="Find a title…" autocomplete="off"></label></div>
+<p id="catalog-note" role="status">Reading the game registry…</p>
+<ul id="tiles" class="tiles" aria-label="Games"></ul>
+<noscript>JavaScript is required for the installer. <a href="https://luminarylabs-dev.github.io/NexusArcade-Games/play/">Open the existing arcade catalog</a>.</noscript>
+</section>
+<section id="play" hidden aria-labelledby="game-title" tabindex="-1">
+<header class="bar playbar"><div><p class="eyebrow">NOW PLAYING</p><h2 id="game-title"></h2></div><div class="actions"><button id="restart-play" type="button">Restart</button><button id="back" type="button">Library</button></div></header>
+<p id="play-status" role="status"></p><div id="stage"></div>
+</section>
+</main>
+<footer><span>LUMINARY LABS</span><a href="https://luminarylabs-dev.github.io/NexusArcade-Games/play/">Original catalog</a></footer>
+</body>
+</html>

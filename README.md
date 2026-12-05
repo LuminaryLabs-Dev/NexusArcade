@@ -191,3 +191,25 @@ are shown with its unchanged goal. Keep them tied to implemented actions and
 consequences. An optional recipe `lineage` records `sourceIdeas` and a concrete
 `change`; generation verifies those sources are terminal development ideas.
 Repairs use `--retry-of` and `--repair-reason` and retain the original deadline.
+
+## Pages console
+
+The project-root Pages entry is a static library and player shell. It reads the
+existing versioned Games registry; titles covered by that registry are installed
+and checked by the existing BrowserInstaller and service worker. The small
+`console/legacy.json` snapshot keeps older direct-play titles discoverable
+without presenting them as registered installs. Repeated slugs prefer the
+registry. Its source commit is recorded in the snapshot.
+
+Registered HTML entries retain the existing ArcadePlayer. A manifest-covered
+`.nexus` entry with the configured-scene capability instead mounts the declared
+scene into the console's single native game surface. The supported runtime and
+Three.js are pinned and loaded on demand. Scene bytes are not accepted from an
+arbitrary URL or an unversioned manifest. No installer files or game saves are
+removed as part of switching views.
+
+GitHub Pages can serve this from `main` / root without changing the game
+repository or the Website. For a local console preview, run
+`python3 -m http.server 6300` at the repository root and visit localhost.
+A new game is playable through this console only after the Games registry
+points to its validated, immutable manifest.

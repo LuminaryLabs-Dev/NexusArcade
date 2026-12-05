@@ -34,7 +34,8 @@ export async function releaseGameCaches(cacheStorage, message) {
 
 export function parseRuntimeRequest(requestUrl, scopePath = "/nexus-arcade/") {
   const url = new URL(requestUrl);
-  const scope = `/${String(scopePath).split("/").filter(Boolean).join("/")}/`;
+  const prefix = String(scopePath).split("/").filter(Boolean);
+  const scope = prefix.length ? `/${prefix.join("/")}/` : "/";
   if (!url.pathname.startsWith(`${scope}runtime/`)) return null;
   const [id, version, ...parts] = url.pathname.slice(`${scope}runtime/`.length).split("/");
   assertGameId(id);
@@ -69,7 +70,8 @@ export function installServiceWorkerHandlers(serviceWorkerGlobal, options = {}) 
     let sourceIsTrusted = false;
     try {
       const source = new URL(event.source?.url);
-      const scope = `/${String(options.scopePath || "/nexus-arcade/").split("/").filter(Boolean).join("/")}/`;
+      const prefix = String(options.scopePath || "/nexus-arcade/").split("/").filter(Boolean);
+      const scope = prefix.length ? `/${prefix.join("/")}/` : "/";
       sourceIsTrusted = source.origin === serviceWorkerGlobal.location.origin && source.pathname.startsWith(scope);
     } catch { sourceIsTrusted = false; }
     if (!sourceIsTrusted) return;
