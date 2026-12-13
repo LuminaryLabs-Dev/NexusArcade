@@ -94,7 +94,10 @@ const grants=Object.freeze({
   "NXA-000100@0.1.1": "899bac938757d9e277596971fb24b9ed7c753b8d2542e5a7b56df060fa9ddc25",
   "NXA-000062@0.1.2": "e2ba11210de03da1442c9512a52b8998c87eaa4338c30a236a393e23eb36f1ef",
   "NXA-000099@0.1.2": "941c0726af4513d6854d6da29cf01d4f584c58a78eeace6f96d43ebba994943a",
-  "NXA-000100@0.1.2": "17aad88ea1f117e0db558b552334acf646672d7a65756f1dcb99abfef394d988"
+  "NXA-000100@0.1.2": "17aad88ea1f117e0db558b552334acf646672d7a65756f1dcb99abfef394d988",
+  "NXA-000016@0.1.2": "08a379eb6ab85a2826dc70272ef6f5e071fe37af149992c7ffbdd023e1dc7e82",
+  "NXA-000032@0.1.2": "acd2faead0fc45afa8bdbcae3c53a2332615c9ea3968ea56c0c35123883f3280",
+  "NXA-000067@0.1.2": "fd097f3c350885501c9b199925f64ee71c6670351e9f1397ae3cbf69013549ee"
 });
 const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
 export function inventory(m){
